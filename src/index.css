@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  @apply bg-slate-50 text-slate-900 antialiased selection:bg-primary-100 selection:text-primary-900;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-outfit);
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-3xl border border-white/50 shadow-[0_20px_50px_rgba(31,38,135,0.05)] ring-1 ring-white/30;
+  }
+
+  .glass-card-dark {
+    @apply bg-slate-900/90 backdrop-blur-2xl border border-white/10 shadow-2xl;
+  }
+
+  .glass-card-hover {
+    @apply hover:bg-white/95 hover:shadow-[0_30px_60px_-15px_rgba(8,112,184,0.15)] hover:-translate-y-1.5 transition-all duration-500 ease-out;
+  }
+
+  .glow-primary {
+    @apply shadow-[0_0_30px_-5px_rgba(14,165,233,0.4)];
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-tr from-primary-600 via-indigo-600 to-violet-600 hover:from-primary-500 hover:via-indigo-500 hover:to-violet-500 text-white font-extrabold py-4 px-10 rounded-3xl transition-all duration-500 transform hover:scale-[1.04] active:scale-[0.97] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.4)] hover:shadow-[0_20px_40px_-10px_rgba(14,165,233,0.6)] uppercase tracking-[0.1em] text-xs;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 backdrop-blur-md text-slate-800 border-2 border-slate-200/50 font-extrabold py-4 px-10 rounded-3xl transition-all duration-500 hover:bg-white hover:border-slate-300 hover:shadow-xl hover:-translate-y-1 uppercase tracking-[0.1em] text-xs;
+  }
+
+  .input-field {
+    @apply w-full px-6 py-4 bg-white/60 border-2 border-slate-100 rounded-[28px] focus:ring-8 focus:ring-primary-500/5 focus:border-primary-500 transition-all outline-none text-slate-900 placeholder:text-slate-400 font-semibold;
+  }
+
+  .badge-premium {
+    @apply inline-flex items-center px-4 py-1.5 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-amber-950 text-[11px] font-black uppercase tracking-widest rounded-full shadow-lg border border-white/30;
+  }
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-primary-600 via-indigo-600 to-violet-600;
+}
+
+.bg-mesh {
+  background-image:
+    radial-gradient(at 0% 0%, hsla(201, 100%, 95%, 1) 0, transparent 60%),
+    radial-gradient(at 50% 0%, hsla(225, 100%, 96%, 1) 0, transparent 60%),
+    radial-gradient(at 100% 0%, hsla(190, 100%, 95%, 1) 0, transparent 60%),
+    radial-gradient(at 0% 100%, hsla(250, 100%, 96%, 1) 0, transparent 60%),
+    radial-gradient(at 100% 100%, hsla(320, 100%, 96%, 1) 0, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar for Project Review Quality */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #0284c7, #6366f1);
+  border-radius: 10px;
+  border: 4px solid #f8fafc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0369a1, #4f46e5);
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(45deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 55%);
+  animation: shimmer 4s infinite ease-in-out;
+}
